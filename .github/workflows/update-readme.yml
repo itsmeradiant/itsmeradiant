@@ -39,6 +39,8 @@ jobs:
       - name: Sign and publish the update
         shell: bash
         env:
+          GIT_AUTHOR_NAME: 0xRad1ant
+          GIT_AUTHOR_EMAIL: 95236614+0xRad1ant@users.noreply.github.com
           PROFILE_GPG_PRIVATE_KEY: ${{ secrets.PROFILE_GPG_PRIVATE_KEY }}
           PROFILE_GPG_PASSPHRASE: ${{ secrets.PROFILE_GPG_PASSPHRASE }}
           PROFILE_GPG_FINGERPRINT: ${{ vars.PROFILE_GPG_FINGERPRINT }}
@@ -63,9 +65,9 @@ jobs:
           printf '%s\n' "$PROFILE_GPG_PRIVATE_KEY" | gpg --batch --import
           gpg --batch --list-secret-keys "$PROFILE_GPG_FINGERPRINT" >/dev/null
 
-          # Keep the same author and committer as the previous Waka Readme workflow.
-          git config user.name '0xRad1ant'
-          git config user.email '95236614+0xRad1ant@users.noreply.github.com'
+          # Keep the original author and use the verified signing identity as committer.
+          git config user.name 'Anshul Choudhary'
+          git config user.email 'anshulchoudhary227@gmail.com'
           git config user.signingkey "$PROFILE_GPG_FINGERPRINT"
           git config commit.gpgsign true
           cat > "$GNUPGHOME/sign" <<'EOF'
