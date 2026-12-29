@@ -1,0 +1,7 @@
+preview.html
+__pycache__/
+art/*-look.png
+art/*-blind.png
+art/*-motion.png
+art/*-small*.png
+art/frames-*.json

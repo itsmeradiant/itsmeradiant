@@ -1,0 +1,63 @@
+name: Refresh profile
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours, off the hour when runners are less busy
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["now.md", "scripts/**", ".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so we can tell when now.md was last edited
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build cards and README sections
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAKATIME_TOKEN: ${{ secrets.WAKATIME_TOKEN }}
+        run: python scripts/build.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "Anshul Choudhary"
+          git config user.email "95236614+itsmeradiant@users.noreply.github.com"
+          git add README.md assets/generated
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "chore(profile): refresh cards and activity"
+            git push
+          fi
+
+      - name: Remind me when the Now section goes stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          last=$(git log -1 --format=%ct -- now.md)
+          age=$(( ( $(date +%s) - ${last:-0} ) / 86400 ))
+          title="Refresh the Now section of your profile"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ "$age" -ge 30 ] && [ -z "$open" ]; then
+            gh issue create --title "$title" --assignee itsmeradiant \
+              --body "now.md was last edited $age days ago. Update the bullets in now.md and the next run picks them up. This issue closes on its own once you do."
+          elif [ "$age" -lt 30 ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "now.md was updated, thanks."
+          fi

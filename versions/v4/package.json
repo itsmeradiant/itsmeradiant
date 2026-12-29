@@ -1,0 +1,13 @@
+{
+  "name": "radiant-profile-v4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:hero": "node build-hero.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "gifenc": "1.0.3",
+    "lucide-static": "1.96.0"
+  }
+}

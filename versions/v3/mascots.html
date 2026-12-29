@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mascot casting</title>
+<style>
+:root{color-scheme:light;--ink:#292c24;--paper:#f7f3ea;--warm:#ded4c2;--accent:#a7442c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1290px;margin:auto;padding:clamp(18px,4vw,58px)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+h1{font:normal clamp(2.3rem,7vw,4.5rem)/1 Georgia,serif;letter-spacing:-.045em;margin:.1em 0}
+header p{color:#575649;margin:.55em 0 0}
+nav{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:#fffaf1;border:1px solid #aa9f8c;border-radius:7px;padding:.45em .7em;cursor:pointer}
+button:disabled{cursor:default;opacity:.48}
+button[aria-pressed="true"]{background:#f2ddcd;border-color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,46%),1fr));gap:clamp(10px,2vw,24px)}
+#grid[data-shortlist="true"]{grid-template-columns:repeat(auto-fill,minmax(min(265px,46%),1fr))}
+figure{margin:0;border:1px solid var(--warm);background:#fffcf6;border-radius:10px;overflow:hidden}
+figure:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+figure a,figure img{display:block;width:100%;height:auto}
+figure img{background:#f5eedf}
+figcaption{border-top:1px solid var(--warm)}
+label{display:flex;align-items:center;gap:.5em;padding:.6em .65em;font-weight:650;cursor:pointer}
+input{accent-color:var(--accent);width:17px;height:17px;margin:0;flex-shrink:0}
+@media(max-width:450px){label{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Mascot casting</h1><p>Open any image for a closer look. Check the characters you want to shortlist.</p></div>
+  <nav aria-label="Shortlist controls">
+    <button type="button" id="shortlist" aria-pressed="false" disabled>Shortlist (0)</button>
+    <button type="button" id="clear" disabled>Clear</button>
+  </nav>
+</header>
+<section id="grid" aria-label="Mascot sketches">
+  <figure>
+    <a href="mascot-art/miso.webp"><img src="mascot-art/miso.webp" alt="Miso · frog technician" width="760" height="760" loading="eager"></a>
+    <figcaption><label><input type="checkbox" value="miso"> <span>Miso · frog technician</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/patch.webp"><img src="mascot-art/patch.webp" alt="Patch · armadillo mechanic" width="760" height="760" loading="eager"></a>
+    <figcaption><label><input type="checkbox" value="patch"> <span>Patch · armadillo mechanic</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/puck.webp"><img src="mascot-art/puck.webp" alt="Puck · rock imp" width="760" height="760" loading="eager"></a>
+    <figcaption><label><input type="checkbox" value="puck"> <span>Puck · rock imp</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/bracket.webp"><img src="mascot-art/bracket.webp" alt="Bracket · utility rover" width="760" height="760" loading="eager"></a>
+    <figcaption><label><input type="checkbox" value="bracket"> <span>Bracket · utility rover</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/thimble.webp"><img src="mascot-art/thimble.webp" alt="Thimble · shop cat" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="thimble"> <span>Thimble · shop cat</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/fenn.webp"><img src="mascot-art/fenn.webp" alt="Fenn · climbing goat" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="fenn"> <span>Fenn · climbing goat</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/wisp.webp"><img src="mascot-art/wisp.webp" alt="Wisp · cloud mechanic" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="wisp"> <span>Wisp · cloud mechanic</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/pip.webp"><img src="mascot-art/pip.webp" alt="Pip · isopod engineer" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="pip"> <span>Pip · isopod engineer</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/rivet.webp"><img src="mascot-art/rivet.webp" alt="Rivet · hedgehog technician" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="rivet"> <span>Rivet · hedgehog technician</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/loop.webp"><img src="mascot-art/loop.webp" alt="Loop · otter mechanic" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="loop"> <span>Loop · otter mechanic</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/relay.webp"><img src="mascot-art/relay.webp" alt="Relay · pocket radio" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="relay"> <span>Relay · pocket radio</span></label></figcaption>
+  </figure>
+  <figure>
+    <a href="mascot-art/sable.webp"><img src="mascot-art/sable.webp" alt="Sable · field mole" width="760" height="760" loading="lazy"></a>
+    <figcaption><label><input type="checkbox" value="sable"> <span>Sable · field mole</span></label></figcaption>
+  </figure>
+</section>
+</main>
+<script>
+const grid = document.querySelector("#grid");
+const choices = [...grid.querySelectorAll("input")];
+const shortlist = document.querySelector("#shortlist");
+const clear = document.querySelector("#clear");
+let selected = new Set();
+try { selected = new Set(JSON.parse(localStorage.getItem("courier-mascots") || "[]")); } catch {}
+for (const choice of choices) choice.checked = selected.has(choice.value);
+function render() {
+  const kept = choices.filter(choice => choice.checked);
+  const filter = kept.length && shortlist.getAttribute("aria-pressed") === "true";
+  shortlist.setAttribute("aria-pressed", Boolean(filter));
+  shortlist.textContent = "Shortlist (" + kept.length + ")";
+  shortlist.disabled = clear.disabled = !kept.length;
+  grid.dataset.shortlist = Boolean(filter);
+  for (const choice of choices) choice.closest("figure").hidden = Boolean(filter && !choice.checked);
+  try { localStorage.setItem("courier-mascots", JSON.stringify(kept.map(choice => choice.value))); } catch {}
+}
+grid.addEventListener("change", render);
+shortlist.addEventListener("click", () => {
+  shortlist.setAttribute("aria-pressed", shortlist.getAttribute("aria-pressed") !== "true");
+  render();
+});
+clear.addEventListener("click", () => {
+  for (const choice of choices) choice.checked = false;
+  render();
+});
+render();
+</script>
+</body>
+</html>

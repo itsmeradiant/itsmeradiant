@@ -1,0 +1,24 @@
+<nav aria-label="Courier flight previews" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px">
+  <button type="button" data-flight="" aria-pressed="true">Snapshot flight</button>
+  <button type="button" data-flight="glider" aria-pressed="false">Glide</button>
+  <button type="button" data-flight="circler" aria-pressed="false">Banking turn</button>
+  <button type="button" data-flight="tailwind" aria-pressed="false">Tailwind climb</button>
+</nav>
+<script>
+  (() => {
+    const buttons = [...document.querySelectorAll("[data-flight]")];
+    let play = 0;
+    for (const button of buttons) button.addEventListener("click", () => {
+      const flight = button.dataset.flight;
+      for (const choice of buttons) choice.setAttribute("aria-pressed", choice === button);
+      const hero = document.querySelector("article picture");
+      play++;
+      for (const asset of hero.querySelectorAll("img, source")) {
+        const attribute = asset.tagName === "IMG" ? "src" : "srcset";
+        const source = asset.getAttribute(attribute);
+        const dimensions = source.match(/(-small)?(-still)?\.svg/)[0];
+        asset.setAttribute(attribute, "./cloud-courier/courier" + (flight ? "-" + flight : "") + dimensions + "?flight=" + play);
+      }
+    });
+  })();
+</script>

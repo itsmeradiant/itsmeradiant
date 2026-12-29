@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 220">
+<style>
+  svg { --paper: #f9f4e7; --ink: #253b32; --muted: #4e6256; --wash: #e7e9d7;
+        --line: #aab4a0; --accent: #a14530; }
+  @media (prefers-color-scheme: dark) {
+    svg { --paper: #1b2825; --ink: #f0ecd8; --muted: #ccd4bf; --wash: #31413a;
+          --line: #738676; --accent: #ffa889; }
+  }
+  text { fill: var(--ink); font-family: system-ui,sans-serif; }
+  .serif { font-family: Georgia,serif; }
+  .note { fill: var(--muted); font: 11px ui-monospace,monospace; letter-spacing: .45px; }
+  .ink { stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+  .accent { fill: var(--accent); }
+  .glider .bird { animation: glide 2.9s ease-out both; }
+  .circler .bird { animation: circle-back 3.4s ease-in-out both; }
+  .tailwind .bird { animation: climb 2.5s ease-out both; }
+  .route { stroke-dasharray: 1; animation: route 2s .2s ease-out both; }
+  .wing { transform-origin: 107px 74px; animation: wing var(--beat) .26s ease-in-out var(--beats); }
+  .glider { --beat: 2.1s; --beats: 1; }
+  .circler { --beat: .7s; --beats: 4; }
+  .tailwind { --beat: .42s; --beats: 5; }
+  .eye { transform-box: fill-box; transform-origin: center; animation: blink 3.8s both; }
+  .parcel { transform-origin: 14px 0; animation: parcel 1s .65s ease-in-out 3; }
+  .mark { transform-box: fill-box; transform-origin: center; animation: mark .45s var(--delay) ease-out both; }
+  @keyframes glide {
+    0% { opacity: 0; transform: translate(-63px,25px) rotate(-5deg); }
+    21% { opacity: 1; }
+    60% { transform: translate(-19px,-7px) rotate(2deg); }
+    100% { transform: translate(0,0); }
+  }
+  @keyframes circle-back {
+    0% { opacity: 0; transform: translate(-53px,34px) rotate(-12deg) scale(.8); }
+    21% { opacity: 1; transform: translate(8px,13px) rotate(-8deg) scale(.91); }
+    46% { transform: translate(14px,-22px) rotate(-12deg) scale(.92); }
+    72% { transform: translate(-36px,-15px) rotate(7deg) scale(.96); }
+    100% { transform: translate(0,0); }
+  }
+  @keyframes climb {
+    0% { opacity: 0; transform: translate(-59px,60px) rotate(-13deg); }
+    22% { opacity: 1; transform: translate(-27px,29px) rotate(-12deg); }
+    49% { transform: translate(12px,-16px) rotate(-7deg); }
+    73% { transform: translate(4px,-9px) rotate(3deg); }
+    100% { transform: translate(0,0); }
+  }
+  @keyframes route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes wing { 48% { transform: scaleY(.46) rotate(-14deg); } }
+  @keyframes blink { 44%, 51%, 87%, 94% { transform: scaleY(1); } 47%, 90% { transform: scaleY(.12); } }
+  @keyframes parcel { 50% { transform: rotate(11deg); } }
+  @keyframes mark { from { opacity: .22; transform: scale(.25); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<rect x=".5" y=".5" width="389" height="219" rx="11" fill="var(--paper)" stroke="var(--line)"/>
+
+<text x="17" y="29" class="serif" font-size="24">Primary languages</text>
+<text x="18" y="49" class="note">ORIGINAL PUBLIC REPOSITORIES</text>
+<g transform="translate(353 31)" fill="none" stroke="var(--accent)" opacity=".8">
+  <circle r="16" stroke-dasharray="1 2"/><circle r="12" stroke-width=".8"/>
+  <path d="M-6-2h12m-9 4h6" stroke-linecap="round"/>
+</g>
+<path d="M17 62H373" stroke="var(--line)" stroke-dasharray="1 4"/>
+<text x="17" y="81" font-size="12">HTML</text><path d="M132 77H340" stroke="var(--line)" stroke-dasharray="1 4"/><circle cx="167.00" cy="77" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.00s"/><circle cx="186.00" cy="77" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.12s"/><circle cx="205.00" cy="77" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.24s"/><text x="370" y="81" text-anchor="end" font-size="12">3</text><text x="17" y="98" font-size="12">CSS</text><path d="M132 94H340" stroke="var(--line)" stroke-dasharray="1 4"/><circle cx="167.00" cy="94" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.10s"/><circle cx="186.00" cy="94" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.22s"/><text x="370" y="98" text-anchor="end" font-size="12">2</text><text x="17" y="115" font-size="12">Shell</text><path d="M132 111H340" stroke="var(--line)" stroke-dasharray="1 4"/><circle cx="167.00" cy="111" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.20s"/><circle cx="186.00" cy="111" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.32s"/><text x="370" y="115" text-anchor="end" font-size="12">2</text><text x="17" y="132" font-size="12">HCL</text><path d="M132 128H340" stroke="var(--line)" stroke-dasharray="1 4"/><circle cx="167.00" cy="128" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.30s"/><text x="370" y="132" text-anchor="end" font-size="12">1</text><text x="17" y="149" font-size="12">PowerShell</text><path d="M132 145H340" stroke="var(--line)" stroke-dasharray="1 4"/><circle cx="167.00" cy="145" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.40s"/><text x="370" y="149" text-anchor="end" font-size="12">1</text><text x="17" y="166" font-size="12">Python</text><path d="M132 162H340" stroke="var(--line)" stroke-dasharray="1 4"/><circle cx="167.00" cy="162" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.50s"/><text x="370" y="166" text-anchor="end" font-size="12">1</text><text x="17" y="183" font-size="12">Ruby</text><path d="M132 179H340" stroke="var(--line)" stroke-dasharray="1 4"/><circle cx="167.00" cy="179" r="4.30" fill="var(--wash)" stroke="var(--accent)" stroke-width="1.2" class="mark" style="--delay:0.60s"/><text x="370" y="183" text-anchor="end" font-size="12">1</text><text x="17" y="207" class="note">ONE INK MARK PER REPOSITORY</text>
+</svg>

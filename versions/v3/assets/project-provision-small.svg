@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 88" role="img" aria-label="CTFd Deployinator. Repeatable CTF hosting infrastructure. Terraform / HCL.">
+<style>
+  svg { color-scheme: light dark; --paper: #f8f3e8; --wash: #eee7d8;
+        --ink: #172b54; --sub: #4d5971; --rule: #c8cbca; --hot: #ad361d;
+        --mark: #dbc6a1; --linework: #365484; }
+  @media (prefers-color-scheme: dark) {
+    svg { --paper: #171f30; --wash: #1e2a42; --ink: #f3eddd;
+          --sub: #c0c8d8; --rule: #455671; --hot: #ff9a77;
+          --mark: #726345; --linework: #afc0e1; }
+  }
+  text { font-family: system-ui, sans-serif; fill: var(--ink); }
+  .mono { font-family: ui-monospace, monospace; fill: var(--sub); letter-spacing: .5px; }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .sub { fill: var(--sub); }
+  .line { stroke: var(--linework); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .hot { stroke: var(--hot); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .accent { fill: var(--hot); }
+  .trace { stroke-width: 2.6; stroke-dasharray: 120; animation: trace 1.9s var(--delay, .25s) 2 both; }
+  .runner { animation: runner 2.1s .35s 2 both; }
+  .tick { transform-box: fill-box; transform-origin: center; animation: tick 1.9s var(--delay, .25s) 2 both; }
+  .art { animation: art 1.65s ease-out both; }
+  .hero-name { animation: reveal 1s .35s ease-out both; }
+  .hero-detail { animation: reveal 1s .95s ease-out both; }
+  .hero-rule { stroke-dasharray: 1; animation: rule 1.35s .65s ease-out both; }
+  .room-route { animation: room-route 1.9s var(--delay, .25s) 2 ease-out both; }
+  .boot-select { animation: boot-select 1.9s var(--delay, .25s) 2 ease-out both; }
+  @keyframes art { from { opacity: .48; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes reveal { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rule { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes trace { 0% { stroke-dashoffset: 120; } 68%, 100% { stroke-dashoffset: 0; } }
+  @keyframes runner { 0% { opacity: 0; transform: translateX(0); }
+    14%, 86% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+  @keyframes tick { 0% { opacity: .35; transform: scale(.55); }
+    54% { opacity: 1; transform: scale(1.56); } 83%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes room-route {
+    0% { transform: translate(-23px, -22px); }
+    30% { transform: translate(0px, -22px); } 62%, 100% { transform: translate(0px, 0px); }
+  }
+  @keyframes boot-select { 0% { transform: translateY(-7px); }
+    40% { transform: translateY(7px); } 70%, 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } .runner { display: none; } }</style>
+
+<rect x=".5" y=".5" width="343" height="87" rx="10" fill="var(--paper)" stroke="var(--rule)"/>
+<rect x="10" y="18" width="45" height="51" rx="6" fill="var(--wash)"/>
+<g style="--delay: 0.25s">
+<g transform="translate(11 22) scale(0.671875)" stroke-width="1.65">
+      <path class="line" d="M8 15h21v12H8z M8 34h21v12H8z M12 21h5m-5 19h5
+        M29 21h10v19H29m10-9h13v15"/>
+      <circle class="line" cx="52" cy="50" r="4"/>
+      <path class="hot trace" d="M39 21h13v13m-4-4 4 4 4-4"/>
+    </g>
+</g>
+<text x="67" y="30" font-size="17" font-weight="650">CTFd Deployinator</text>
+<text class="sub" x="67" y="50" font-size="12.1">Repeatable CTF hosting infrastructure.</text>
+<text class="mono" x="67" y="70" font-size="10">Terraform / HCL</text>
+<path class="line" stroke-width="1.4" d="M310 25h11v11m0-11-12 12"/>
+
+</svg>

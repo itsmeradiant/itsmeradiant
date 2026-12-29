@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "readme-preview", "runtimeExecutable": "python", "runtimeArgs": ["versions/v2/scripts/preview.py"], "port": 8787 }
+  ]
+}
