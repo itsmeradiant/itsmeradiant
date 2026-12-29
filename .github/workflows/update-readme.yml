@@ -39,8 +39,8 @@ jobs:
       - name: Sign and publish the update
         shell: bash
         env:
-          GIT_AUTHOR_NAME: 0xRad1ant
-          GIT_AUTHOR_EMAIL: 95236614+0xRad1ant@users.noreply.github.com
+          GIT_AUTHOR_NAME: itsmeradiant
+          GIT_AUTHOR_EMAIL: 95236614+itsmeradiant@users.noreply.github.com
           PROFILE_GPG_PRIVATE_KEY: ${{ secrets.PROFILE_GPG_PRIVATE_KEY }}
           PROFILE_GPG_PASSPHRASE: ${{ secrets.PROFILE_GPG_PASSPHRASE }}
           PROFILE_GPG_FINGERPRINT: ${{ vars.PROFILE_GPG_FINGERPRINT }}
@@ -65,7 +65,7 @@ jobs:
           printf '%s\n' "$PROFILE_GPG_PRIVATE_KEY" | gpg --batch --import
           gpg --batch --list-secret-keys "$PROFILE_GPG_FINGERPRINT" >/dev/null
 
-          # Keep the original author and use the verified signing identity as committer.
+          # Use the profile username as author and the verified signing identity as committer.
           git config user.name 'Anshul Choudhary'
           git config user.email 'anshulchoudhary227@gmail.com'
           git config user.signingkey "$PROFILE_GPG_FINGERPRINT"

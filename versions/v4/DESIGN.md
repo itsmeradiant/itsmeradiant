@@ -9,7 +9,7 @@ V4 shares the V2 stack image and uses the V2 chart renderer. The project cards k
 The workflow runs at 00:23 and 12:23 UTC on `main` and supports manual runs. It refreshes GitHub activity, repository stats, the last push, and the seven-day WakaTime chart. It preserves the profile copy and artwork.
 
 - Set the repository Actions secret `WAKATIME_TOKEN` to a WakaTime personal OAuth token with `read_stats`. The editor API key has write-only access. On an authorization error or stale response, the workflow keeps the previous chart. [WakaTime authentication](https://wakatime.com/developers#authentication)
-- Set `PROFILE_GPG_PRIVATE_KEY` to the authorized signing key for the committer, `Anshul Choudhary <anshulchoudhary227@gmail.com>`. Set `PROFILE_GPG_FINGERPRINT` as an Actions variable and `PROFILE_GPG_PASSPHRASE` as a secret if required. Register the public signing key with GitHub for that identity. The workflow keeps `0xRad1ant <95236614+0xRad1ant@users.noreply.github.com>` as the author and verifies the signature before pushing.
+- Set `PROFILE_GPG_PRIVATE_KEY` to the authorized signing key for the committer, `Anshul Choudhary <anshulchoudhary227@gmail.com>`. Set `PROFILE_GPG_FINGERPRINT` as an Actions variable and `PROFILE_GPG_PASSPHRASE` as a secret if required. Register the public signing key with GitHub for that identity. The workflow uses `itsmeradiant <95236614+itsmeradiant@users.noreply.github.com>` as the author and verifies the signature before pushing.
 - GitHub supplies the workflow’s repository token. The old `GH_PAT` and `WAKATIME_API_KEY` secrets are unused by this workflow.
 
 ## Open-source libraries
