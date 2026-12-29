@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="190" viewBox="0 0 490 190" role="img" aria-label="Grub-Themes"><title>Grub-Themes</title>
+<style>
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+  .num{font-variant-numeric:tabular-nums}
+  .in{opacity:0;animation:in .9s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0s!important}}
+
+  .shine{animation:shine 7s ease-in-out infinite}
+  @keyframes shine{0%,70%{transform:translateX(-300px)}100%{transform:translateX(700px)}}
+
+      .boot-selection{animation:boot-selection 4.6s ease-in-out infinite}
+      @keyframes boot-selection{0%,24%,100%{transform:translateY(0)}34%,82%{transform:translateY(8px)}}
+      @media (prefers-reduced-motion:reduce){.rack-led,.game-alert,.room-check,.boot-selection{animation:none!important}}
+    </style>
+<rect x=".5" y=".5" width="489" height="189" rx="22" fill="#FBF8F3" stroke="#E9E1D4"/>
+<defs>
+  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>
+  <stop offset=".5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="cc"><rect x="1" y="1" width="488" height="188" rx="21"/></clipPath>
+  <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#A2C79C"/><stop offset="1" stop-color="#A2C79C" stop-opacity="0"/></linearGradient>
+</defs>
+<g aria-hidden="true" transform="translate(28 23)" color="#47734c" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="8" width="38" height="31" rx="5"/>
+      <path d="M5 16h38" opacity=".6"/>
+      <path d="M11 12h.1m4 0h.1"/>
+      <rect class="boot-selection" x="10" y="20" width="28" height="6" rx="2" fill="currentColor" fill-opacity=".22" stroke="none"/>
+      <path d="M15 23h16m-16 8h16" opacity=".8"/>
+</g><g class="in"><text class="sans" x="88" y="56" font-size="19" font-weight="650" letter-spacing="-.3" fill="#36333D">Grub-Themes</text><text class="sans" x="30" y="98" font-size="14.5" fill="#8C8695">A small script to preview and switch GRUB themes,</text><text class="sans" x="30" y="119" font-size="14.5" fill="#8C8695">because the default boot menu is ugly.</text><circle cx="35" cy="159.5" r="4" fill="none" stroke="#A2C79C" stroke-width="1.6"/><text class="mono" x="46" y="164" font-size="12.5" fill="#8C8695">Shell</text><text class="mono" x="98.0" y="164" font-size="12.5" fill="#8C8695">★ 1</text><text class="mono" x="460" y="164" font-size="12.5" fill="#8C8695" text-anchor="end">view repo ↗</text></g></svg>

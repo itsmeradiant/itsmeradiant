@@ -5,3 +5,18 @@ art/*-blind.png
 art/*-motion.png
 art/*-small*.png
 art/frames-*.json
+
+# Local agent configuration and instructions
+/.claude/
+/.agents/
+/.codex/
+/.cursor/
+/.gemini/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+
+# Retired V4 hero renders
+/versions/v4/assets/hero-compact-*
+/versions/v4/assets/hero-desktop-*
+/versions/v4/assets/hero-identity-*

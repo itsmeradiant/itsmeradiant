@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="44" viewBox="0 0 151 44" role="img" aria-label="pf.radnt.im"><title>pf.radnt.im</title><style>
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+  .num{font-variant-numeric:tabular-nums}
+  .in{opacity:0;animation:in .9s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0s!important}}
+.pill{opacity:0;animation:in .7s cubic-bezier(.16,1,.3,1) forwards}</style><g class="pill"><rect x=".5" y=".5" width="150" height="43" rx="21.5" fill="#141318" stroke="#2A2832"/><circle cx="22" cy="22" r="14" fill="none" stroke="#F6CD9D" stroke-width="1.2"/><g transform="translate(14.5 14.5) scale(.625)" style="color:#EEEAF4"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></g></g><text class="sans" x="44" y="27.5" font-size="14" font-weight="550" fill="#EEEAF4">pf.radnt.im</text></g></svg>

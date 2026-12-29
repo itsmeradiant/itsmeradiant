@@ -350,14 +350,15 @@ def render_stack(t: dict) -> str:
 <text class="mono in" style="animation-delay:.2s" x="40" y="242" font-size="14" fill="{t['muted']}">security tooling</text>
 """
     cx = 40
+    label_offset, right_padding, badge_gap = 22, 14, 9
     for i, name in enumerate(SECURITY):
-        w = 22 + len(name) * 7.6
+        w = label_offset + len(name) * 7.6 + right_padding
         acc = t[ACCENTS[i % len(ACCENTS)]]
         s += (f'<g class="in" style="animation-delay:{.3 + i * .05:.2f}s">'
               f'<rect x="{cx:.0f}" y="256" width="{w:.0f}" height="28" rx="14" fill="none" stroke="{t["border"] if t["name"] == "light" else "#3A3743"}"/>'
               f'<circle cx="{cx + 13:.0f}" cy="270" r="3.5" fill="{acc}"/>'
-              f'<text class="sans" x="{cx + 22:.0f}" y="275" font-size="13" fill="{t["ink"]}">{x(name)}</text></g>')
-        cx += w + 12
+              f'<text class="sans" x="{cx + label_offset:.0f}" y="275" font-size="13" fill="{t["ink"]}">{x(name)}</text></g>')
+        cx += w + badge_gap
     return s + "</svg>"
 
 

@@ -1,0 +1,82 @@
+name: Waka Readme
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */12 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme
+  cancel-in-progress: false
+
+jobs:
+  update-readme:
+    name: WakaReadme DevMetrics
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Refresh the V4 profile stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAKATIME_TOKEN: ${{ secrets.WAKATIME_TOKEN }}
+        run: |
+          python -m pip install markdown-it-py==4.0.0
+          python versions/v4/refresh-stats.py
+          python versions/v4/build-preview.py --sync-root-readme
+
+      - name: Sign and publish the update
+        shell: bash
+        env:
+          PROFILE_GPG_PRIVATE_KEY: ${{ secrets.PROFILE_GPG_PRIVATE_KEY }}
+          PROFILE_GPG_PASSPHRASE: ${{ secrets.PROFILE_GPG_PASSPHRASE }}
+          PROFILE_GPG_FINGERPRINT: ${{ vars.PROFILE_GPG_FINGERPRINT }}
+        run: |
+          git add README.md versions/v4/README.md versions/v4/profile.html \
+            versions/v4/assets/activity-{dark,light}.svg versions/v4/assets/waka-{dark,light}.svg \
+            versions/v4/assets/repo-*.svg
+          if git diff --cached --quiet; then
+            echo 'Profile metrics are unchanged.'
+            exit 0
+          fi
+
+          if [[ -z "$PROFILE_GPG_PRIVATE_KEY" || -z "$PROFILE_GPG_FINGERPRINT" ]]; then
+            echo '::error::Configure the authorized profile GPG private key and fingerprint to publish signed updates.'
+            exit 1
+          fi
+
+          export GNUPGHOME
+          GNUPGHOME=$(mktemp -d)
+          chmod 700 "$GNUPGHOME"
+          trap 'gpgconf --kill gpg-agent; rm -rf -- "$GNUPGHOME"' EXIT
+          printf '%s\n' "$PROFILE_GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --batch --list-secret-keys "$PROFILE_GPG_FINGERPRINT" >/dev/null
+
+          # Keep the same author and committer as the previous Waka Readme workflow.
+          git config user.name '0xRad1ant'
+          git config user.email '95236614+0xRad1ant@users.noreply.github.com'
+          git config user.signingkey "$PROFILE_GPG_FINGERPRINT"
+          git config commit.gpgsign true
+          cat > "$GNUPGHOME/sign" <<'EOF'
+          #!/usr/bin/env bash
+          if [[ -n "$PROFILE_GPG_PASSPHRASE" ]]; then
+            exec gpg --batch --pinentry-mode loopback --passphrase-fd 3 "$@" 3< <(printf '%s\n' "$PROFILE_GPG_PASSPHRASE")
+          fi
+          exec gpg --batch "$@"
+          EOF
+          chmod 700 "$GNUPGHOME/sign"
+          git config gpg.program "$GNUPGHOME/sign"
+          git commit -S -m 'Updated Readme with Dev Metrics'
+          git verify-commit HEAD
+          git push origin HEAD:refs/heads/main

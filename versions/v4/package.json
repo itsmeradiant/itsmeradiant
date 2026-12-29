@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:hero": "node build-hero.mjs"
+    "build:hero": "node build-hero.mjs",
+    "build:projects": "node build-project-cards.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
